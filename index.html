@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Discover 33+ amazing places in Dang, Nepal — temples, waterfalls, adventure spots, and cultural villages. Your complete guide to exploring the heart of Nepal's Inner Terai.">
+  <title>visitDang — Discover the Heart of Nepal's Inner Terai</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 3C16 3 8 10 8 18c0 3.5 2.5 6 5.5 6 1.5 0 2.5-1 2.5-2.5V3z' fill='%2352B788' opacity='0.55'/><path d='M16 3c0 0 8 7 8 15 0 3.5-2.5 6-5.5 6-1.5 0-2.5-1-2.5-2.5V3z' fill='%231B4332'/></svg>">
+</head>
+
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#" class="navbar__logo">
+        <span class="navbar__logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 3C16 3 8 10 8 18c0 3.5 2.5 6 5.5 6 1.5 0 2.5-1 2.5-2.5V3z" fill="currentColor"
+              opacity="0.45" />
+            <path d="M16 3c0 0 8 7 8 15 0 3.5-2.5 6-5.5 6-1.5 0-2.5-1-2.5-2.5V3z" fill="currentColor" />
+          </svg>
+        </span>
+        visitDang
+      </a>
+      <div class="navbar__links" id="nav-links">
+        <a href="#places" class="navbar__link" onclick="scrollToSection('places')">Explore</a>
+        <a href="#categories" class="navbar__link" onclick="scrollToSection('categories')">Categories</a>
+        <a href="#hotels" class="navbar__link" onclick="scrollToSection('hotels')">Stay & Dine</a>
+        <a href="#map" class="navbar__link" onclick="scrollToSection('map')">Map</a>
+        <a href="#about" class="navbar__link" onclick="scrollToSection('about')">About</a>
+        <button class="navbar__weather-btn" id="nav-weather-btn" onclick="openWeatherModal()"
+          aria-label="View live weather">
+          <span id="nav-weather-icon">🌤️</span>
+          <span id="nav-weather-temp">--°C</span>
+        </button>
+        <a href="#places" class="navbar__cta" onclick="scrollToSection('places')">Start Exploring</a>
+      </div>
+      <button class="navbar__toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero">
+    <div class="hero__bg-pattern"></div>
+    <div class="hero__particles" id="hero-particles"></div>
+    <div class="hero__content">
+      <div class="hero__badge">
+        <span class="hero__badge-dot"></span>
+        Dang District, Nepal
+      </div>
+      <h1 class="hero__title">
+        Discover<br><span>the Heart of</span><br>Nepal's Inner Terai
+      </h1>
+      <p class="hero__subtitle">
+        Explore 34 breathtaking temples, pristine waterfalls, adventure trails, and vibrant cultural villages in one of
+        Asia's largest inner valleys.
+      </p>
+      <div class="hero__actions">
+        <a href="#places" class="btn btn--primary" onclick="scrollToSection('places')">
+          ✦ Explore Places
+        </a>
+        <a href="#map" class="btn btn--ghost" onclick="scrollToSection('map')">
+          🗺️ View Map
+        </a>
+      </div>
+    </div>
+    <div class="hero__scroll-indicator">
+      <span>Scroll</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ========== STATS ========== -->
+  <section class="stats reveal">
+    <div class="container">
+      <div class="stats__grid">
+        <div class="stats__item">
+          <span class="stats__number" data-count="34">0</span>
+          <span class="stats__label">Places to Explore</span>
+        </div>
+        <div class="stats__item">
+          <span class="stats__number" data-count="7">0</span>
+          <span class="stats__label">Categories</span>
+        </div>
+        <div class="stats__item">
+          <span class="stats__number" data-count="90" data-suffix="+">0</span>
+          <span class="stats__label">Photos</span>
+        </div>
+        <div class="stats__item">
+          <span class="stats__number" data-count="1">0</span>
+          <span class="stats__label">Grand Valley</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CATEGORIES & PLACES ========== -->
+  <section class="section" id="categories" style="position: relative; overflow: hidden; padding-top: var(--space-5xl);">
+    <div class="places-3d-bg" id="places-3d-bg">
+      <div class="places-3d-shape places-3d-shape-1"></div>
+      <div class="places-3d-shape places-3d-shape-2"></div>
+      <div class="places-3d-shape places-3d-shape-3"></div>
+      <div class="places-3d-shape places-3d-shape-4"></div>
+      <div class="places-3d-grid"></div>
+    </div>
+    <div class="container" style="position: relative; z-index: 1;">
+      <div class="section__header reveal">
+        <span class="section__overline">Discover by Category</span>
+        <h2 class="section__title">Explore Every Corner of Dang</h2>
+        <p class="section__desc">From ancient temples to hidden waterfalls, adventure trails to peaceful villages — find
+          your perfect Dang experience.</p>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters" id="places">
+      <div class="container">
+        <div class="search-bar">
+          <div class="search-bar__input-wrap">
+            <span class="search-bar__icon">🔍</span>
+            <input type="text" class="search-bar__input" id="search-input"
+              placeholder="Search places, categories, or tags..." aria-label="Search places">
+            <button class="search-bar__clear" id="search-clear" aria-label="Clear search">✕</button>
+          </div>
+        </div>
+        <div class="filters__inner" id="filters-wrap">
+          <!-- Rendered by JS -->
+        </div>
+        <p id="results-count"
+          style="text-align:center; margin-top:var(--space-md); font-size:var(--fs-sm); color:var(--gray-400); font-weight:500;">
+        </p>
+      </div>
+    </div>
+
+    <!-- Places Grid -->
+    <div class="container">
+      <div class="places-grid" id="places-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HOTELS & RESTAURANTS ========== -->
+  <section class="section" id="hotels">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__overline">Stay & Dine</span>
+        <h2 class="section__title">Where to Stay & Eat in Dang</h2>
+        <p class="section__desc">From premium hotels to beloved local restaurants — discover the best places to rest and
+          refuel during your Dang adventure.</p>
+      </div>
+
+      <!-- Hotel Filters -->
+      <div class="hotel-filters reveal">
+        <div class="hotel-search">
+          <div class="search-bar__input-wrap">
+            <span class="search-bar__icon">🔍</span>
+            <input type="text" class="search-bar__input" id="hotel-search-input"
+              placeholder="Search hotels & restaurants..." aria-label="Search hotels and restaurants">
+            <button class="search-bar__clear" id="hotel-search-clear" aria-label="Clear search">✕</button>
+          </div>
+        </div>
+        <div class="hotel-type-filters" id="hotel-type-filters">
+          <button class="filter-btn active" data-hotel-type="all">
+            <span class="filter-btn__icon">✦</span> All
+          </button>
+          <button class="filter-btn" data-hotel-type="hotel">
+            <span class="filter-btn__icon">🏨</span> Hotels
+          </button>
+          <button class="filter-btn" data-hotel-type="restaurant">
+            <span class="filter-btn__icon">🍽️</span> Restaurants
+          </button>
+          <button class="filter-btn" data-hotel-type="cafe">
+            <span class="filter-btn__icon">☕</span> Cafés
+          </button>
+        </div>
+      </div>
+
+      <!-- Hotels Grid -->
+      <div class="hotels-grid" id="hotels-grid">
+        <!-- Rendered by JS -->
+      </div>
+      <p id="hotel-results-count"
+        style="text-align:center; margin-top:var(--space-md); font-size:var(--fs-sm); color:var(--gray-400); font-weight:500;">
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== MAP SECTION ========== -->
+  <section class="map-section" id="map">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__overline">Interactive Map</span>
+        <h2 class="section__title">Find Your Way Around Dang</h2>
+        <p class="section__desc">All 34 places plotted on a single map. Click on any marker to learn more about the
+          destination.</p>
+      </div>
+      <div class="map-frame reveal-scale">
+        <iframe src="https://www.google.com/maps?q=28.04,82.48&z=11&output=embed" allowfullscreen loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade" title="Dang District Map"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section class="section section--alt" id="about">
+    <div class="container container--narrow">
+      <div class="section__header reveal">
+        <span class="section__overline">About Dang</span>
+        <h2 class="section__title">Nepal's Hidden Paradise</h2>
+        <p class="section__desc">Dang Valley, one of the largest inner Terai valleys in Asia, stretches between the
+          Shivalik and Mahabharat ranges. Home to the indigenous Tharu people, Dang blends cultural richness with
+          natural splendor — from ancient temples and pristine rivers to dense forests and panoramic hilltops. Whether
+          you're a pilgrim, adventure seeker, or culture enthusiast, Dang has something extraordinary waiting for you.
+        </p>
+      </div>
+      <div class="about-credit reveal">
+        <div class="about-credit__card">
+          <p class="about-credit__contact">For queries &amp; issues, reach out at</p>
+          <a href="mailto:shishir.projects1@gmail.com" class="about-credit__email">📧 shishir.projects1@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== INFO & WEATHER ========== -->
+  <section class="section" id="info">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__overline">Dang District Information</span>
+        <h2 class="section__title">Climate, Culture & Economy</h2>
+        <p class="section__desc">Discover the unique aspects that make Dang an incredible place to visit and live.</p>
+      </div>
+
+      <div class="info__grid stagger-children reveal">
+        <div class="info-card">
+          <div class="info-card__icon">🌤️</div>
+          <h3 class="info-card__title">Weather & Climate</h3>
+          <p class="info-card__desc">Dang has a tropical and subtropical climate. Summers are hot and humid, while
+            winters are mild and pleasant. The monsoon season brings heavy rainfall from June to September. The best
+            time to visit is from October to April.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card__icon">📈</div>
+          <h3 class="info-card__title">Economy & GDP</h3>
+          <p class="info-card__desc">As a fertile valley, Dang's economy is primarily agricultural, producing rice,
+            wheat, and mustard. It also serves as a growing commercial and educational hub, contributing significantly
+            to the regional GDP of Lumbini Province.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card__icon">🏭</div>
+          <h3 class="info-card__title">Main Industries</h3>
+          <p class="info-card__desc">Dang has emerged as a major industrial hub in Nepal. It is highly recognized for
+            large-scale cement manufacturing driven by abundant limestone deposits. Agro-based processing and
+            traditional cottage crafts also play a vital role.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card__icon">🎭</div>
+          <h3 class="info-card__title">Main Culture</h3>
+          <p class="info-card__desc">Dang is the ancestral homeland of the indigenous Tharu people. The district
+            celebrates a rich cultural heritage, with vibrant festivals like Maghi and Dashain. Tharu cultural dances
+            and traditional crafts are a major highlight.</p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card__icon">✨</div>
+          <h3 class="info-card__title">Interesting Things</h3>
+          <p class="info-card__desc">It is one of the largest valleys in Asia and doesn't share a border with India
+            despite being in the Terai region. Dang is home to the largest trishul (trident) in the world at Dharapani
+            and the historic Purandhara Waterfall.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="footer__logo">
+            <span class="footer__logo-icon">
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 3C16 3 8 10 8 18c0 3.5 2.5 6 5.5 6 1.5 0 2.5-1 2.5-2.5V3z" fill="currentColor"
+                  opacity="0.45" />
+                <path d="M16 3c0 0 8 7 8 15 0 3.5-2.5 6-5.5 6-1.5 0-2.5-1-2.5-2.5V3z" fill="currentColor" />
+              </svg>
+            </span>
+            visitDang
+          </div>
+          <p class="footer__brand-text">Your complete guide to exploring the heart of Nepal's Inner Terai. Discover
+            temples, waterfalls, adventure trails, and cultural villages.</p>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Explore</h4>
+          <ul class="footer__links">
+            <li><a href="#places" class="footer__link" onclick="scrollToSection('places')">All Places</a></li>
+            <li><a href="#categories" class="footer__link" onclick="scrollToSection('categories')">Categories</a></li>
+            <li><a href="#map" class="footer__link" onclick="scrollToSection('map')">Map</a></li>
+            <li><a href="#about" class="footer__link" onclick="scrollToSection('about')">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Categories</h4>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">Religious & Temples</a></li>
+            <li><a href="#" class="footer__link">Nature & Scenic</a></li>
+            <li><a href="#" class="footer__link">Adventure</a></li>
+            <li><a href="#" class="footer__link">Lakes & Waterfalls</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Travel</h4>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">Best Time to Visit</a></li>
+            <li><a href="#" class="footer__link">Getting There</a></li>
+            <li><a href="#" class="footer__link">Homestays</a></li>
+            <li><a href="#" class="footer__link">Local Food</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 visitDang. Built with 💚 for Dang, Nepal.</span>
+        <div class="footer__socials">
+          <a href="#" class="footer__social" aria-label="Facebook">f</a>
+          <a href="#" class="footer__social" aria-label="Instagram">📷</a>
+          <a href="#" class="footer__social" aria-label="Twitter">𝕏</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== MODAL ========== -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <button class="modal__close" onclick="closeModal()" aria-label="Close modal">✕</button>
+      <div class="modal__gallery">
+        <img class="modal__gallery-img" id="modal-gallery-img" src="" alt="Place photo">
+        <button class="modal__gallery-nav modal__gallery-prev" onclick="prevSlide()"
+          aria-label="Previous photo">‹</button>
+        <button class="modal__gallery-nav modal__gallery-next" onclick="nextSlide()" aria-label="Next photo">›</button>
+        <div class="modal__gallery-dots" id="modal-dots"></div>
+      </div>
+      <div class="modal__body">
+        <span class="modal__category" id="modal-category"></span>
+        <h2 class="modal__title" id="modal-title"></h2>
+        <p class="modal__location" id="modal-location"></p>
+        <p class="modal__desc" id="modal-desc"></p>
+        <div class="modal__details">
+          <div class="modal__detail">
+            <span class="modal__detail-icon">📍</span>
+            <div><span class="modal__detail-label">Coordinates</span><span class="modal__detail-text"
+                id="modal-detail-coords"></span></div>
+          </div>
+          <div class="modal__detail">
+            <span class="modal__detail-icon">🏷️</span>
+            <div><span class="modal__detail-label">Category</span><span class="modal__detail-text"
+                id="modal-detail-category"></span></div>
+          </div>
+          <div class="modal__detail">
+            <span class="modal__detail-icon">🔖</span>
+            <div><span class="modal__detail-label">Tags</span><span class="modal__detail-text"
+                id="modal-detail-tags"></span></div>
+          </div>
+          <div class="modal__detail">
+            <span class="modal__detail-icon">🕐</span>
+            <div><span class="modal__detail-label">Best Season</span><span class="modal__detail-text">Oct–Nov /
+                Mar–Apr</span></div>
+          </div>
+        </div>
+        <div class="modal__map-wrap">
+          <iframe id="modal-map" src="" allowfullscreen loading="lazy" title="Location map"></iframe>
+        </div>
+        <div class="modal__actions">
+          <button class="modal__action-btn modal__action-btn--primary" onclick="openInGoogleMaps()">🗺️ Open in Google
+            Maps</button>
+          <button class="modal__action-btn modal__action-btn--outline" onclick="closeModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== WEATHER MODAL ========== -->
+  <div class="modal-overlay" id="weather-modal-overlay">
+    <div class="modal weather-modal" style="max-width: 400px;">
+      <button class="modal__close" onclick="closeWeatherModal()" aria-label="Close weather">✕</button>
+      <div class="weather-modal__body" style="text-align: center; padding: var(--space-2xl) var(--space-xl);">
+        <div class="weather-modal__icon" id="modal-weather-icon"
+          style="font-size: var(--fs-hero); margin-bottom: var(--space-sm);">🌤️</div>
+        <div class="weather-modal__temp" id="modal-weather-temp"
+          style="font-size: 4rem; font-weight: 900; color: var(--forest); line-height: 1;">--°C</div>
+        <div class="weather-modal__desc" id="modal-weather-desc"
+          style="font-size: var(--fs-xl); color: var(--sage); font-weight: 600; margin-bottom: var(--space-xl);">Loading
+          live weather...</div>
+
+        <div class="weather-modal__details"
+          style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); text-align: left;">
+          <div class="weather-modal__detail"
+            style="background: var(--frost); padding: var(--space-md); border-radius: var(--radius-md);">
+            <div style="font-size: var(--fs-sm); color: var(--text-secondary);">Wind Speed</div>
+            <strong id="modal-weather-wind" style="font-size: var(--fs-lg); color: var(--forest);">-- km/h</strong>
+          </div>
+          <div class="weather-modal__detail"
+            style="background: var(--frost); padding: var(--space-md); border-radius: var(--radius-md);">
+            <div style="font-size: var(--fs-sm); color: var(--text-secondary);">Wind Direction</div>
+            <strong id="modal-weather-dir" style="font-size: var(--fs-lg); color: var(--forest);">--°</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== BACK TO TOP ========== -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
